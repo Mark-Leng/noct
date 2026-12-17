@@ -1,0 +1,51 @@
+WEBVTT
+
+00:00.630 --> 00:04.940
+What if you could track your sleep
+without wearing a thing?
+
+00:06.340 --> 00:09.800
+Meet NOCT, our contactless sleep monitor.
+
+00:10.650 --> 00:15.510
+We built the electronics and tested
+the fit with a 3D-printed prototype.
+
+00:16.160 --> 00:20.990
+At the front, a 60 GHz radar
+picks up tiny chest movements.
+
+00:21.760 --> 00:26.820
+The main board tracks temperature,
+humidity, and sound levels in the room.
+
+00:28.360 --> 00:30.510
+Mount it above the headboard.
+
+00:30.840 --> 00:34.730
+Then turn the sensor
+until it points toward your chest.
+
+00:36.260 --> 00:39.220
+As you sleep, NOCT uses
+the reflected waves
+
+00:39.280 --> 00:42.530
+to estimate your breathing rate
+and heart rate.
+
+00:42.680 --> 00:44.580
+No camera needed.
+
+00:46.260 --> 00:49.500
+Open the dashboard on your local network.
+
+00:49.800 --> 00:52.050
+You can compare sleep stages
+
+00:52.110 --> 00:55.190
+with changes in your room
+throughout the night.
+
+00:56.300 --> 00:59.650
+NOCT. Your night, in context.

@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOCT — Contactless Sleep Monitor</title>
+<meta name="description" content="Explore NOCT, a student-built contactless sleep monitor that combines 60 GHz radar with room conditions on one local dashboard.">
+<meta name="theme-color" content="#050c17">
+<link rel="icon" href="assets/moon.svg">
+<link rel="preload" as="font" type="font/woff2" href="assets/manrope.woff2" crossorigin>
+<link rel="preload" as="image" href="assets/noct.webp">
+<link rel="stylesheet" href="style.css">
+<script defer src="project.js"></script>
+<script defer src="engineering.js"></script>
+<script defer src="night.js"></script>
+<script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main" data-zh="跳至正文">Skip to content</a>
+<svg class="library" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="i-play" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M6 4.5q0-2.5 2.3-1.1L21 10.72q2.05 1.28 0 2.56L8.3 20.6Q6 22 6 19.5Z"/></symbol>
+ <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.4" ry="9.5"/><path d="M2.5 12h19"/></symbol>
+ <symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+ <symbol id="i-cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 10 9-5m-9 5L3 7m9 5v10"/></symbol>
+ <symbol id="i-expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></symbol>
+ <symbol id="i-breath" viewBox="0 0 40 40"><path d="M18 6v12c-3-5-6-5-8-2-4 5-6 13-6 16 0 5 11 0 13-3 1-2 1-7 1-11m4-12v12c3-5 6-5 8-2 4 5 6 13 6 16 0 5-11 0-13-3-1-2-1-7-1-11"/></symbol>
+ <symbol id="i-heart" viewBox="0 0 40 40"><path d="M4 17C1 5 15 2 20 11 26 1 39 7 36 17m-2 7c-5 6-11 10-14 12-3-2-8-6-12-10M2 21h10l4-8 5 15 4-10 3 3h10"/></symbol>
+ <symbol id="i-moon" viewBox="0 0 40 40"><path d="M23 4a16 16 0 1 0 13 21A13.2 13.2 0 0 1 23 4Z"/><path d="M32 4v9m-4.5-4.5h9m-10 7v3m-1.5-1.5h3"/></symbol>
+ <symbol id="i-air" viewBox="0 0 40 40"><path d="M5 14h16a5 5 0 1 0-5-5M3 21h28a5 5 0 1 0-5-5M7 28h14a4 4 0 1 1-4 4"/></symbol>
+</svg>
+<header id="header">
+ <div class="wrap bar">
+ <a class="brand" href="#overview" aria-label="NOCT"><img width="39" height="39" src="assets/moon.svg" alt="">NOCT</a>
+ <nav id="nav" aria-label="Main navigation">
+  <a href="#overview" class="current" data-zh="概览">Overview</a>
+  <a href="#technology" data-zh="技术">Technology</a>
+  <a href="#dashboard" data-zh="监测面板">Dashboard</a>
+  <a href="#project" data-zh="项目与团队">Our project</a>
+  <a href="#specs" class="mobileSpec" data-zh="技术规格">Tech specs</a>
+ </nav>
+ <div class="actions">
+  <button id="language" aria-label="切换到中文"><svg><use href="#i-globe"/></svg><span>中文</span></button>
+  <a class="outline small" href="#specs" data-zh="技术规格">Tech specs</a>
+  <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="Menu"><span></span><span></span></button>
+ </div>
+ </div>
+</header>
+<main id="main">
+<section id="overview" class="intro" aria-labelledby="title">
+ <div class="sky"></div><canvas id="field" aria-hidden="true"></canvas>
+ <div class="wrap introBody">
+ <div class="introCopy">
+  <div class="eyebrow"><svg viewBox="0 0 34 20"><path d="M1 10h3m4-3v6m5-11v16m5-13v10m5-8v6m5-5v4m4-2h1"/></svg><span data-zh="非接触式睡眠监测仪">Contactless sleep monitor</span></div>
+  <h1 id="title"><span data-zh="监测睡眠，">Sleep tracking.</span><br><em data-zh="无需佩戴。">Nothing to wear.</em></h1>
+  <p data-zh="NOCT 静夜用 60 GHz 雷达估算呼吸频率和心率，同时记录卧室的温度、湿度和声音强度。">NOCT uses 60 GHz radar to track your breathing and heart rate alongside the temperature, humidity and sound in your room.</p>
+  <div class="buttons">
+   <button id="play" class="solid"><svg><use href="#i-play"/></svg><span data-zh="观看短片">Watch film</span><span class="duration">1:00</span></button>
+   <a class="outline" href="#technology"><svg><use href="#i-cube"/></svg><span data-zh="探索硬件">Explore hardware</span></a>
+  </div>
+ </div>
+ <div class="heroArt"><img src="assets/noct.webp" alt="NOCT monitor with an adjustable radar mount" fetchpriority="high" data-alt="NOCT 静夜监测仪与可转向雷达板"></div>
+ </div>
+ <div class="wrap readings">
+  <div class="read"><svg><use href="#i-breath"/></svg><div><b data-zh="呼吸频率">Breathing rate</b><span data-zh="每分钟呼吸次数">Breaths per minute</span></div></div>
+  <div class="read"><svg><use href="#i-heart"/></svg><div><b data-zh="心率">Heart rate</b><span data-zh="每分钟心跳次数">Beats per minute</span></div></div>
+  <div class="read"><svg><use href="#i-moon"/></svg><div><b data-zh="睡眠阶段">Sleep stages</b><span data-zh="清醒、浅睡与深睡">Awake, light and deep</span></div></div>
+  <div class="read"><svg><use href="#i-air"/></svg><div><b data-zh="卧室环境">Room conditions</b><span data-zh="温度、湿度与声音">Climate and sound</span></div></div>
+ </div>
+</section>
+<section id="technology" class="section hardware">
+ <div class="wrap">
+  <div class="heading"><div><div class="eyebrow" data-zh="内部结构">Hardware</div><h2 data-zh="拆开看静夜">Inside NOCT</h2></div>
+  <div id="hwControls" class="switcher"></div></div>
+  <div id="assembly" class="assembly" aria-label="NOCT hardware">
+   <div id="pieces"></div><div id="markers"></div><img id="singlePart" alt="" hidden>
+   <div id="swivel" hidden><div id="pivotArt" role="img" aria-label="Movable radar bracket"></div>
+    <label><span data-zh="拖动滑块，调整支架朝向">Slide to turn the mount</span><input id="angle" min="0" max="24" value="14" type="range"></label></div>
+  </div>
+  <div class="partText" aria-live="polite"><h3 id="partName"></h3><p id="partDescription"></p></div>
+ </div>
+</section>
+<section class="section install">
+ <div class="wrap split">
+  <div class="room"><img src="assets/room.webp" width="1120" height="1080" alt="Simulated bedroom with NOCT mounted over the headboard" data-alt="卧室安装示意，设备位于床头上方" loading="lazy">
+   <svg aria-hidden="true" viewBox="0 0 1120 1080" class="beam">
+    <defs><linearGradient id="spread" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#75ffe0" stop-opacity=".32"/><stop offset="1" stop-color="#75ffe0" stop-opacity=".01"/></linearGradient></defs>
+    <path d="M256 268 L865 735 Q818 825 720 857Z" fill="url(#spread)" stroke="none"/>
+    <g transform="translate(256 268) rotate(45)">
+      <path class="pulse" d="M0 0H755" stroke="#99ffed" stroke-width="3" stroke-dasharray="2 54" opacity=".66"/>
+      <path class="reply" d="M0 -9H755" stroke="#ffc395" stroke-width="4" stroke-dasharray="24 190"/>
+      <g id="ripples" stroke="#78f5da" stroke-width="3"></g>
+    </g>
+    <ellipse cx="799" cy="811" rx="87" ry="30" transform="rotate(-8 799 811)" stroke="#a1feed" stroke-width="3"/>
+   </svg>
+   <small data-zh="模拟安装示意">Simulated installation</small>
+  </div>
+  <div><div class="eyebrow" data-zh="工作原理">How it works</div>
+   <h2 data-zh="从胸口的起伏读出呼吸。">How radar senses a breath</h2>
+   <p data-zh="胸部随呼吸起伏，反射的毫米波也会变化。R60ABD1 雷达利用这些细小的变化估算呼吸频率和心率，无需摄像头。">As your chest rises and falls, it changes the radar echo. The R60ABD1 module uses these changes to estimate breathing and heart rate without a camera.</p>
+   <p data-zh="示例中，设备装在床垫上方约 1 米的床头墙面。转动支架，让雷达向下约 45°，对准胸部。">In this example the monitor sits about 1 m above the mattress. Its adjustable mount aims the radar down at roughly 45° toward the chest.</p>
+   <div class="key"><span data-zh="发射信号">Transmitted signal</span><span data-zh="回波">Reflected signal</span></div>
+  </div>
+ </div>
+</section>
+<section id="dashboard" class="section dashboard">
+ <div class="wrap">
+ <div class="heading"><div><div class="eyebrow" data-zh="模拟数据">Simulated data</div><h2 data-zh="回看一夜的变化">Explore a night</h2></div>
+ <p data-zh="拖动时间轴，对照睡眠阶段、呼吸、心率和卧室环境。空白处表示缺少数据。">Move through eight hours of sample readings. Compare sleep stages with changes in the room. Gaps mark missing data.</p></div>
+ <div class="chart">
+   <div class="chartHead"><div><time id="sampleTime"></time><b id="sampleStage"></b></div><div class="legend" id="legend"></div></div>
+   <div class="chartBody"><div id="chartBars"></div><div id="cursor"></div><input aria-label="Sample time" id="time" min="0" max="239" step="1" value="238" type="range"></div>
+   <div class="axis"><span>22:30</span><span>00:30</span><span>02:30</span><span>04:30</span><span>06:30</span></div>
+   <div id="values"></div>
+ </div>
+ <div class="dashHead"><div><h3 data-zh="板载网页">The on-device dashboard</h3><p data-zh="通过家庭 Wi-Fi 或设备热点，用浏览器打开监测网页。下方展示原型的英文演示界面。">Open the monitor in a browser over local Wi-Fi or its own hotspot. These views come from the prototype’s demo mode.</p></div>
+ <div class="switcher" id="screens"></div></div>
+ <button type="button" class="capture" id="capture" aria-label="Enlarge dashboard image"><img src="assets/tiffany-stages.webp" id="screenImg" alt="Sleep report" loading="lazy"><span><svg><use href="#i-expand"/></svg></span></button>
+ </div>
+</section>
+<section id="specs" class="section specs">
+ <div class="wrap split"><div class="specLead"><div class="eyebrow" data-zh="工程细节">Engineering</div><h2 data-zh="技术规格">Tech specs</h2>
+ <p data-zh="从雷达和电路，到网页和实板验证结果。">From sensor sampling to the limits of the current prototype.</p>
+ <button class="outline small" id="expand" data-zh="全部展开">Expand all</button>
+ </div><div id="groups"></div></div>
+</section>
+<section id="project" class="section project">
+ <div class="wrap">
+ <div class="eyebrow" data-zh="我们的项目">Our project</div>
+ <div class="idea"><h2 data-zh="设计理念">The idea</h2><p id="idea"></p></div>
+ <div class="idea"><h3 data-zh="团队">Our team</h3><div id="members"></div></div>
+ <div class="idea"><h3 data-zh="成本与定价">Cost and pricing</h3><div class="prices"><div><span data-zh="单台造价">Unit cost</span><b id="cost"></b></div><div><span data-zh="计划售价">Planned price</span><b id="price"></b></div></div></div>
+ </div>
+</section>
+</main>
+<footer><div class="wrap"><a href="#overview" class="brand"><img src="assets/moon.svg" width="35" height="35" alt="">NOCT</a><span data-zh="学生原型项目，睡眠分期和读数仍在验证中。">Student prototype. Sleep estimates are still being validated.</span><a href="#overview" data-zh="返回顶部">Back to top</a></div></footer>
+<dialog id="modal" aria-label="NOCT media"><button id="close" aria-label="Close"><svg><use href="#i-close"/></svg></button>
+<video controls playsinline id="film" preload="none" poster="assets/poster.webp" ><source src="assets/noct.mp4" type="video/mp4"><track label="English" kind="captions" srclang="en" data-lang="en"><track label="简体中文" kind="subtitles" srclang="zh" data-lang="zh"></video>
+<img id="large" alt="" hidden>
+</dialog>
+</body></html>
